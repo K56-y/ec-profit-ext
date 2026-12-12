@@ -18,7 +18,7 @@ npm run screenshots  # ヘッドレスChromeで store/*.png（1280×800 等）�
 - 提出用ZIP：`npm run zip` → `release/ec-profit-ext-v1.0.0.zip`（ZIP直下に manifest.json）
 - 掲載原稿・審査フォーム回答：[`store/listing.md`](store/listing.md)
 - 画像：`store/screenshot-1.png`, `store/screenshot-2.png`（1280×800）, `store/promo-small-440x280.png`
-- プライバシーポリシー：[`docs/privacy-policy.html`](docs/privacy-policy.html)（公開URLにホストして申請フォームに入力）
+- プライバシーポリシー：[`docs/privacy-policy.html`](docs/privacy-policy.html)→ 公開URL：https://k56-y.github.io/ec-profit-ext/privacy-policy.html
 
 ## Chrome への読み込み
 

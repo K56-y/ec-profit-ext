@@ -8,7 +8,7 @@
 ## 0. 提出前チェックリスト
 
 - [ ] `npm test && npm run zip` を実行 → `release/ec-profit-ext-v1.0.0.zip` をアップロード
-- [ ] `docs/privacy-policy.html` を公開URL（GitHub Pages 等）にホストする
+- [x] プライバシーポリシーを GitHub Pages で公開済み：https://k56-y.github.io/ec-profit-ext/privacy-policy.html
 - [ ] ストア掲載情報に下記のテキストを貼り付け、`store/screenshot-1.png`・`store/screenshot-2.png` をアップロード
 - [ ] プロモーション タイル（小）に `store/promo-small-440x280.png` をアップロード
 - [ ] 「プライバシーへの取り組み」タブで、単一目的・権限の理由・データ使用を下記のとおり入力
@@ -186,7 +186,7 @@ Content scripts are injected only on the three supported sites (Mercari, Yahoo! 
 ### プライバシー ポリシー URL
 
 ```
-[docs/privacy-policy.html を公開したURL（例：https://<your-account>.github.io/<repo>/privacy-policy.html）]
+https://k56-y.github.io/ec-profit-ext/privacy-policy.html
 ```
 
 ---
