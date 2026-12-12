@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>screenshot-2: popup list + CSV export</title>
+    <link rel="stylesheet" href="./shared.css" />
+    <style>
+      .stage { position: relative; height: 708px; display: flex; }
+      .left { width: 540px; padding: 34px 40px; }
+      .points { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .points li { font-size: 16px; line-height: 1.5; padding-left: 26px; position: relative; }
+      .points li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #0f8a67 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+      }
+      .sheet {
+        background: #fff;
+        border: 1px solid #d8dee4;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        font-size: 12px;
+      }
+      .sheet-bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #eef1f4; border-bottom: 1px solid #d8dee4; font-weight: 600; }
+      .sheet-bar .file { width: 14px; height: 16px; border-radius: 2px; background: #1a7f37; }
+      .sheet table { border-collapse: collapse; width: 100%; }
+      .sheet th, .sheet td { border: 1px solid #e3e6ea; padding: 5px 7px; white-space: nowrap; }
+      .sheet th { background: #f6f8fa; color: #59636e; font-weight: 600; }
+      .sheet td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .sheet td.pos { color: #1a7f37; font-weight: 700; }
+      .sheet td.t { max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+      .sheet .rowno { background: #f6f8fa; color: #8c959f; text-align: center; width: 26px; }
+      .right { flex: 1; position: relative; background: #e9ecef; }
+      .toolbar {
+        height: 44px;
+        background: #dfe3e8;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 14px;
+        border-bottom: 1px solid #cfd5db;
+      }
+      .omnibox { flex: 1; height: 28px; border-radius: 14px; background: #fff; color: #8c959f; font-size: 12px; display: flex; align-items: center; padding: 0 14px; }
+      .tb-icon { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+      .tb-icon.active { background: #c9d6cf; }
+      .tb-icon img { width: 18px; height: 18px; }
+      .ghost { position: absolute; inset: 44px 0 0 0; padding: 24px; display: grid; gap: 14px; align-content: start; }
+      .ghost span { display: block; height: 14px; border-radius: 7px; background: #dde1e6; }
+      .popup {
+        position: absolute;
+        top: 50px;
+        right: 12px;
+        width: 680px;
+        height: 500px;
+        border: none;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="caption">
+      <div class="caption-title">リサーチ結果を保存して <em>CSV・TSV</em> でワンクリック出力</div>
+      <div class="caption-sub">合計見込み利益をひと目で確認 ／ Excel・Googleスプレッドシートでそのまま管理</div>
+    </div>
+    <div class="stage">
+      <div class="left">
+        <ul class="points">
+          <li>商品名・販売価格・仕入れ値・利益・URL・メモを1クリック保存</li>
+          <li>CSVはBOM付きUTF-8で <strong>Excelでも文字化けなし</strong></li>
+          <li>TSVコピーで <strong>スプレッドシートに直接貼り付け</strong></li>
+          <li>データはブラウザ内だけに保存。外部送信なし</li>
+        </ul>
+        <div class="sheet">
+          <div class="sheet-bar"><span class="file"></span><span id="csvName">research-list.csv</span></div>
+          <table id="sheet"></table>
+        </div>
+      </div>
+      <div class="right">
+        <div class="toolbar">
+          <div class="omnibox">example.com/item/…</div>
+          <div class="tb-icon active"><img src="/icons/icon48.png" alt="" /></div>
+        </div>
+        <div class="ghost"><span style="width: 40%"></span><span style="width: 70%"></span><span style="width: 55%"></span></div>
+      </div>
+    </div>
+    <!-- right edge of popup aligns under the toolbar icon -->
+    <iframe class="popup" style="top: 142px" src="../.tmp/popup.html" title="popup"></iframe>
+    <script type="module" src="./popup-shot.ts"></script>
+  </body>
+</html>

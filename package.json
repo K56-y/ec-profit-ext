@@ -1,0 +1,23 @@
+{
+  "name": "ec-profit-research-helper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "メルカリ・ヤフオク・Amazon.co.jp 横断リサーチ＆利益計算 Chrome拡張 (Manifest V3)",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/gen-icons.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && vite build -c vite.content.config.ts && node scripts/verify-dist.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "zip": "npm run build && node scripts/package-zip.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

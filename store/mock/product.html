@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>screenshot-1: product page + panel</title>
+    <link rel="stylesheet" href="./shared.css" />
+    <style>
+      .site-header {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 0 40px;
+        background: #fff;
+        border-bottom: 1px solid #e3e6ea;
+      }
+      .logo { font-weight: 800; font-size: 20px; color: #9aa3ad; letter-spacing: 0.02em; }
+      .search {
+        flex: 0 1 460px;
+        height: 36px;
+        border-radius: 18px;
+        background: #f1f3f5;
+        color: #9aa3ad;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+      }
+      .nav { margin-left: auto; display: flex; gap: 18px; color: #9aa3ad; font-size: 13px; }
+      .content { display: flex; gap: 36px; padding: 28px 40px; }
+      .photo {
+        width: 380px;
+        height: 380px;
+        border-radius: 12px;
+        background: radial-gradient(circle at 35% 30%, #fafbfc, #dfe4ea 70%);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .thumbs { display: flex; gap: 8px; margin-top: 10px; }
+      .thumbs span { width: 56px; height: 56px; border-radius: 8px; background: #e9edf1; }
+      .thumbs span:first-child { outline: 2px solid #9aa3ad; }
+      .info { width: 400px; }
+      .info h1 { font-size: 21px; line-height: 1.5; margin: 0 0 12px; font-weight: 700; }
+      .price { font-size: 32px; font-weight: 800; margin: 4px 0 2px; }
+      .price small { font-size: 13px; font-weight: 500; color: #6b7480; margin-left: 6px; }
+      .buy {
+        margin: 18px 0;
+        height: 46px;
+        border-radius: 8px;
+        background: #3b4450;
+        color: #fff;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+      .spec { border-top: 1px solid #e3e6ea; font-size: 13px; }
+      .spec div { display: flex; padding: 9px 0; border-bottom: 1px solid #e3e6ea; }
+      .spec dt { width: 120px; color: #6b7480; }
+      .desc { color: #4b5562; font-size: 13px; line-height: 1.8; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="caption">
+      <div class="caption-title">商品ページで <em>利益・利益率・ROI</em> をその場で計算</div>
+      <div class="caption-sub">メルカリ・ヤフオク・Amazon.co.jp 対応 ／ 売り切れ相場・落札相場をワンクリック検索</div>
+    </div>
+    <div class="site-header">
+      <div class="logo">SAMPLE MARKET</div>
+      <div class="search">なにをお探しですか？</div>
+      <div class="nav"><span>お知らせ</span><span>マイページ</span><span>出品</span></div>
+    </div>
+    <div class="content">
+      <div>
+        <div class="photo">
+          <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+            <path d="M40 130 V105 a70 70 0 0 1 140 0 V130" fill="none" stroke="#2b3138" stroke-width="16" stroke-linecap="round" />
+            <rect x="22" y="118" width="46" height="74" rx="18" fill="#2b3138" />
+            <rect x="152" y="118" width="46" height="74" rx="18" fill="#2b3138" />
+            <rect x="34" y="132" width="22" height="46" rx="10" fill="#4a535e" />
+            <rect x="164" y="132" width="22" height="46" rx="10" fill="#4a535e" />
+          </svg>
+        </div>
+        <div class="thumbs"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="info">
+        <h1>【美品】ワイヤレスヘッドホン ノイズキャンセリング Bluetooth ブラック 即購入OK</h1>
+        <div class="price">¥18,800<small>（税込）送料込み</small></div>
+        <div class="buy">購入手続きへ</div>
+        <dl class="spec">
+          <div><dt>商品の状態</dt><dd>目立った傷や汚れなし</dd></div>
+          <div><dt>配送料の負担</dt><dd>送料込み（出品者負担）</dd></div>
+          <div><dt>配送の方法</dt><dd>宅急便コンパクト</dd></div>
+          <div><dt>発送までの日数</dt><dd>1〜2日で発送</dd></div>
+        </dl>
+        <p class="desc">半年ほど使用しました。動作確認済みです。付属品（ケーブル・ケース）あり。</p>
+      </div>
+    </div>
+    <script type="module" src="./product.ts"></script>
+  </body>
+</html>

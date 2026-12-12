@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "フリマ利益計算＆相場リサーチ｜メルカリ・ヤフオク・Amazon対応",
+  "short_name": "利益リサーチ",
+  "version": "1.0.0",
+  "description": "メルカリ・ヤフオク・Amazonの商品ページで手数料・送料込みの利益、利益率、ROIを自動計算。売り切れ相場をワンクリックで横断検索し、リサーチ結果はCSV出力。データは端末内のみに保存。",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "利益リサーチ：保存リスト・CSV出力",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://jp.mercari.com/*",
+        "https://page.auctions.yahoo.co.jp/*",
+        "https://auctions.yahoo.co.jp/jp/auction/*",
+        "https://www.amazon.co.jp/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
